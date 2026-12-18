@@ -138,6 +138,10 @@ int percentualeBatteria = 100;
 unsigned long tempoNascita = 0;
 float nascitaX = 0, nascitaY = 0;
 
+unsigned long inizioPressioneT1 = 0;
+bool tasto1Premuto = false;
+bool puliziaLungaEseguita = false;
+
 const uint16_t paletteCorpo[7] = { 0xFD20, 0x07FF, 0xFFE0, 0xF81F, 0x07E0, 0xF986, 0x3DDF };
 const uint16_t palettePinne[7] = { 0xFFFF, 0x041F, 0xFD20, 0x87FF, 0xFFE0, 0xF800, 0xF81F };
 
@@ -1340,14 +1344,35 @@ void loop() {
     salvaProgressi();
     ultimoSalvataggio = adesso;
   }
-  if (digitalRead(PIN_BUTTON_1) == LOW && (adesso - ultimoTasto1 > 400)) {
+  /*if (digitalRead(PIN_BUTTON_1) == LOW && (adesso - ultimoTasto1 > 400)) {
     lanciaCibo(-1);
     ultimoTasto1 = adesso;
   }
   if (digitalRead(PIN_BUTTON_2) == LOW && (adesso - ultimoTasto2 > 400)) {
     lanciaBolle();
     ultimoTasto2 = adesso;
+  }*/
+    // Tasto 1 (GPIO 0): Pressione breve = Cibo | Pressione lunga (> 1s) = Pulisci vetro
+  int statoT1 = digitalRead(PIN_BUTTON_1);
+  if (statoT1 == LOW) {
+    if (!tasto1Premuto) {
+      tasto1Premuto = true;
+      inizioPressioneT1 = adesso;
+      puliziaLungaEseguita = false;
+    } else if (!puliziaLungaEseguita && (adesso - inizioPressioneT1 > 1000)) {
+      // Dopo 1 secondo tenuto premuto: pulisce tutte le alghe e fa bollicine!
+      for (int i = 0; i < MAX_MACCHIE; i++) macchie[i].attiva = false;
+      lanciaBolle();
+      puliziaLungaEseguita = true;
+    }
+  } else if (tasto1Premuto) {
+    // Al rilascio: se era una pressione breve (< 1s), lancia il cibo
+    if (!puliziaLungaEseguita && (adesso - inizioPressioneT1 > 50)) {
+      lanciaCibo(-1);
+    }
+    tasto1Premuto = false;
   }
+
   tempoOnde += luceAccesa ? 0.08f : 0.03f;
   disegnaAmbiente();
   aggiornaEDisegnaGranchio();
