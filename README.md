@@ -4,6 +4,8 @@ Un mini-acquario interattivo ad alte prestazioni scritto in C++ per **ESP32-S3**
 
 Il progetto utilizza un framebuffer a 16-bit allocato in **PSRAM** inviato tramite **Quad-SPI DMA** nativo (senza librerie grafiche esterne) e integra un'interfaccia web **Live View** che simula il touchscreen direttamente dal browser dello smartphone.
 
+![Anteprima Mini Acquario AMOLED](images/preview.jpg)
+
 ---
 
 ## ✨ Funzionalità principali
