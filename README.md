@@ -79,13 +79,15 @@ profiles:
    ```cpp
    const char* ssid     = "IL_TUO_WIFI";
    const char* password = "LA_TUA_PASSWORD";
+   ArduinoOTA.setHostname("VCORP-MINI-TANK");
+   ArduinoOTA.setPassword("LA_TUA_OTA_PASSWORD");
    IPAddress local_IP(192, 168, 1, 20);
    ```
 3. Carica lo sketch sulla scheda via USB-C (i successivi aggiornamenti potranno essere caricati direttamente via **OTA** selezionando l'IP di rete).
-4. Apri il browser sullo smartphone all'indirizzo **`http://192.168.1.20`** per interagire con l'acquario.
+4. Apri il browser sullo smartphone all'indirizzo (dipende dalla tua rete)**`http://192.168.1.20`** per interagire con l'acquario.
 
 ---
 
 ## 📄 Licenza
 
-Progetto rilasciato a scopo hobbistico e didattico. Sentiti libero di modificarlo, condividerlo e adattarlo ai tuoi progetti!
+Progetto rilasciato a scopo hobbistico e didattico. Sentiti libero di modificarlo, condividerlo e adattarlo ai tuoi progetti!!!
